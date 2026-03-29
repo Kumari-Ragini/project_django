@@ -1,0 +1,809 @@
+1 Introduction Django
+2 Environment Setup
+3 First Project
+4 URL Routing
+5 Views
+6 Templates
+7 Models
+8 Database Migration
+9 Admin Panel
+10 Forms
+11 CRUD
+12 Static Files
+13 Authentication
+14 Deployment give notes for thse all steps in detail with example
+
+Django Complete Notes (Step-by-Step Guide)
+1. Introduction to Django
+
+Django ek high-level Python web framework hai jo developers ko secure, scalable aur fast web applications banane me help karta hai.
+
+Django ko 2005 me release kiya gaya tha aur ye Python language par based hai.
+
+Django ka main goal
+
+"Reinventing the wheel se bachna aur fast development provide karna"
+
+Isliye Django me bahut saare built-in features already available hote hain.
+
+Django ke features
+
+Built-in Admin Panel
+
+Authentication System
+
+ORM (Object Relational Mapper)
+
+URL Routing
+
+Template Engine
+
+Security Features (CSRF, SQL Injection Protection)
+
+Scalability
+
+Django kis architecture par kaam karta hai
+
+Django MVT Architecture follow karta hai.
+
+MVT ka matlab:
+
+Model → View → Template
+
+MVT Workflow
+
+User Browser se request bhejta hai
+Request URL se match hoti hai
+URL View ko call karta hai
+View Model se data fetch karta hai
+Template HTML page generate karta hai
+Response browser ko return hota hai
+
+2. Environment Setup
+
+Django project start karne se pehle Python environment setup karna important hai.
+
+Step 1 Python install check
+python --version
+
+Agar Python installed nahi hai to python.org se install karein.
+
+Step 2 Virtual Environment create karna
+
+Professional development me virtual environment use kiya jata hai.
+
+Iska advantage:
+
+Different projects ke dependencies separate rehte hain.
+
+Create virtual environment
+
+python -m venv env
+Step 3 Virtual environment activate
+
+Windows
+
+env\Scripts\activate
+
+Linux / Mac
+
+source env/bin/activate
+
+Agar environment activate ho gaya to terminal me (env) dikhai dega.
+
+Step 4 Django install karna
+pip install django
+
+Installation verify karne ke liye
+
+django-admin --version
+3. First Django Project
+
+Django project create karne ke liye command use hoti hai.
+
+django-admin startproject myproject
+
+Project structure
+
+myproject
+    manage.py
+    myproject
+        __init__.py
+        settings.py
+        urls.py
+        asgi.py
+        wsgi.py
+Important files
+
+manage.py
+
+Project manage karne ke commands run karta hai.
+
+settings.py
+
+Project ki configurations yahan hoti hain.
+
+urls.py
+
+Website ke URLs define hote hain.
+
+Development server run karna
+
+Project folder me jaake command run karo
+
+python manage.py runserver
+
+Browser me open karo
+
+http://127.0.0.1:8000
+
+Agar Django properly run ho raha hai to Django welcome page dikhega.
+
+4. URL Routing
+
+URL routing ka matlab hai browser URL ko specific function se connect karna.
+
+Example
+
+User browser me type karta hai
+
+/home
+
+Django usko ek view function se map karta hai.
+
+urls.py
+from django.contrib import admin
+from django.urls import path
+from blog import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('home/', views.home),
+]
+
+Yahan /home request home() function ko call karegi.
+
+5. Views
+
+Views Django application ka business logic handle karte hain.
+
+Views decide karte hain:
+
+kya data fetch karna hai
+
+kaunsa page show karna hai
+
+Example
+
+views.py
+
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Welcome to Django")
+
+Browser open
+
+localhost:8000/home
+
+Output
+
+Welcome to Django
+6. Templates
+
+Templates ka use HTML pages create karne ke liye hota hai.
+
+Step 1 templates folder create karo
+
+blog/templates
+
+Step 2 HTML file create karo
+
+index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Django Website</title>
+</head>
+
+<body>
+
+<h1>Welcome to Django Website</h1>
+<p>This is our first template page</p>
+
+</body>
+
+</html>
+Template ko view me use karna
+
+views.py
+
+from django.shortcuts import render
+
+def home(request):
+    return render(request,"index.html")
+
+Ab HTML page browser me render hoga.
+
+7. Models
+
+Models database structure define karte hain.
+
+Models basically database tables represent karte hain.
+
+Example
+
+models.py
+
+from django.db import models
+
+class Student(models.Model):
+
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    age = models.IntegerField()
+
+    def __str__(self):
+        return self.name
+
+Isse database me Student table create hogi.
+
+8. Database Migration
+
+Django models ko database tables me convert karne ke liye migration use karta hai.
+
+Step 1 migration file create karo
+
+python manage.py makemigrations
+
+Step 2 database me apply karo
+
+python manage.py migrate
+
+Iske baad database me tables create ho jayengi.
+
+9. Admin Panel
+
+Django ka ek powerful feature hai Admin Panel.
+
+Isse developer database manage kar sakta hai.
+
+Admin user create karo
+
+python manage.py createsuperuser
+
+Username, email aur password enter karo.
+
+Login karo
+
+localhost:8000/admin
+model admin me register karna
+
+admin.py
+
+from django.contrib import admin
+from .models import Student
+
+admin.site.register(Student)
+
+Ab admin panel me Student table manage ho sakti hai.
+
+10. Forms
+
+Forms user se input lene ke liye use hote hain.
+
+forms.py
+
+from django import forms
+
+class StudentForm(forms.Form):
+
+    name = forms.CharField(max_length=100)
+    email = forms.EmailField()
+
+View
+
+from .forms import StudentForm
+
+def form(request):
+
+    form = StudentForm()
+
+    return render(request,"form.html",{"form":form})
+11. CRUD Operations
+
+CRUD ka matlab hai
+
+Create
+Read
+Update
+Delete
+
+Example
+
+Create
+
+Student.objects.create(name="Ravi",age=20,email="ravi@gmail.com")
+
+Read
+
+Student.objects.all()
+
+Update
+
+student = Student.objects.get(id=1)
+student.name = "Rahul"
+student.save()
+
+Delete
+
+student = Student.objects.get(id=1)
+student.delete()
+12. Static Files
+
+Static files me include hote hain
+
+CSS
+
+JavaScript
+
+Images
+
+Static folder create karo
+
+static/css
+
+Example
+
+style.css
+
+body{
+background-color:lightblue;
+}
+
+Template me use karo
+
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+13. Authentication System
+
+Django me built-in authentication system hota hai.
+
+Features
+
+User registration
+Login
+Logout
+Password management
+
+Example login view
+
+from django.contrib.auth import authenticate,login
+
+def login_user(request):
+
+    username=request.POST['username']
+    password=request.POST['password']
+
+    user=authenticate(username=username,password=password)
+
+    if user:
+        login(request,user)
+14. Deployment
+
+Development server production ke liye suitable nahi hota.
+
+Production deployment me use hota hai
+
+Gunicorn
+
+Nginx
+
+Docker
+
+AWS EC2
+
+Render
+
+Example command
+
+gunicorn myproject.wsgi
+
+Deployment steps
+
+1 Code GitHub par push karo
+2 Server create karo (AWS / VPS)
+3 Dependencies install karo
+4 Gunicorn run karo
+5 Nginx configure karo
+6 Domain connect karoy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Django Blog Project — Complete Step by Step Guide
+Step 1 — Django Install Karna
+
+Sabse pehle Python aur pip installed hone chahiye.
+
+Version check:
+
+python --version
+
+pip check:
+
+pip --version
+
+Agar sab correct hai to virtual environment create karte hain.
+
+Step 2 — Virtual Environment Create Karna
+
+Professional Django development me virtual environment use hota hai.
+
+Command:
+
+python -m venv env
+
+Environment activate:
+
+Windows
+
+env\Scripts\activate
+
+Terminal me (env) show hoga.
+
+Ab Django install karo:
+
+pip install django
+
+Check version:
+
+django-admin --version
+Step 3 — Django Project Create Karna
+
+Command:
+
+django-admin startproject myproject
+
+Project folder open karo:
+
+cd myproject
+
+Project structure:
+
+myproject
+    manage.py
+    myproject
+        __init__.py
+        settings.py
+        urls.py
+        asgi.py
+        wsgi.py
+Important files
+
+manage.py
+
+Project commands run karta hai.
+
+settings.py
+
+Project configuration.
+
+urls.py
+
+Website URLs define karta hai.
+
+Step 4 — Development Server Run Karna
+
+Command run karo:
+
+python manage.py runserver
+
+Browser me open karo:
+
+http://127.0.0.1:8000
+
+Agar Django correctly run ho raha hai to rocket welcome page dikhega.
+
+Server stop karne ke liye:
+
+CTRL + C
+Step 5 — Django App Create Karna (Blog)
+
+Django project me har feature app ke form me hota hai.
+
+Command:
+
+python manage.py startapp blog
+
+Project structure ab aisa hoga:
+
+myproject
+    blog
+        admin.py
+        apps.py
+        models.py
+        views.py
+        migrations
+Step 6 — App Register Karna
+
+settings.py open karo.
+
+INSTALLED_APPS me blog add karo.
+
+INSTALLED_APPS = [
+
+'django.contrib.admin',
+'django.contrib.auth',
+'django.contrib.contenttypes',
+'django.contrib.sessions',
+'django.contrib.messages',
+'django.contrib.staticfiles',
+
+'blog',
+
+]
+
+Agar app register nahi karoge to Django usko recognize nahi karega.
+
+Step 7 — Blog Model Create Karna
+
+Model database table define karta hai.
+
+File open karo:
+
+blog/models.py
+
+Example:
+
+from django.db import models
+
+class Post(models.Model):
+
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    author = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+Explanation
+
+title → blog title
+content → blog description
+author → post author
+created_at → post creation time
+
+Step 8 — Migration Create Karna
+
+Model ko database table me convert karne ke liye migration run karte hain.
+
+Command:
+
+python manage.py makemigrations
+
+Output example:
+
+Migrations for 'blog'
+0001_initial.py
+
+Ab migration apply karo.
+
+python manage.py migrate
+
+Database me Post table create ho jayegi.
+
+Step 9 — Admin Panel Setup
+
+Django ka admin panel powerful backend dashboard hota hai.
+
+Model ko admin me register karna padega.
+
+Open file:
+
+blog/admin.py
+
+Code:
+
+from django.contrib import admin
+from .models import Post
+
+admin.site.register(Post)
+Step 10 — Admin User Create Karna
+
+Command run karo:
+
+python manage.py createsuperuser
+
+Example:
+
+Username: admin
+Email: admin@gmail.com
+Password: ********
+
+Server run karo:
+
+python manage.py runserver
+
+Admin open karo:
+
+http://127.0.0.1:8000/admin
+
+Login karo.
+
+Ab Post section dikhega jahan se blog create kar sakte ho.
+
+Step 11 — View Create Karna
+
+View database se data fetch karega aur template ko bhejega.
+
+File open karo:
+
+blog/views.py
+
+Code:
+
+from django.shortcuts import render
+from .models import Post
+
+def blog_list(request):
+
+    posts = Post.objects.all()
+
+    return render(request,'blog.html',{'posts':posts})
+
+Explanation:
+
+Post.objects.all() → database se sab blog posts fetch karta hai.
+
+Step 12 — URL Configuration
+
+Project urls.py open karo.
+
+myproject/urls.py
+
+Code:
+
+from django.contrib import admin
+from django.urls import path
+from blog import views
+
+urlpatterns = [
+
+    path('admin/', admin.site.urls),
+    path('blog/', views.blog_list),
+
+]
+
+Ab /blog request blog_list view ko call karegi.
+
+Step 13 — Template Create Karna
+
+Templates HTML files hoti hain.
+
+Folder create karo:
+
+blog/templates
+
+File create karo:
+
+blog.html
+
+Example:
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Blog Website</title>
+</head>
+
+<body>
+
+<h1>My Blog Posts</h1>
+
+{% for post in posts %}
+
+<h2>{{ post.title }}</h2>
+
+<p>{{ post.content }}</p>
+
+<p>Author: {{ post.author }}</p>
+
+<hr>
+
+{% endfor %}
+
+</body>
+
+</html>
+Explanation
+{% for post in posts %}
+
+Loop run karta hai.
+
+{{ post.title }}
+
+Database data show karta hai.
+
+Step 14 — Output Check Karna
+
+Server run karo:
+
+python manage.py runserver
+
+Browser me open karo:
+
+http://127.0.0.1:8000/blog
+
+Output me admin panel se add ki hui blog posts show hongi.
+
+Final Workflow (Important Concept)
+
+Django blog application ka flow:
+
+Admin Panel
+    ↓
+Database (Model)
+    ↓
+View
+    ↓
+Template
+    ↓
+Browser Output
+Students Ko Practice Dene Ke Liye Tasks
+
+1 Blog detail page banao
+2 Blog image upload feature add karo
+3 Blog comment system add karo
+4 Blog search functionality add karo
+
+Ragini agar chaho to main Django ka ek complete industry level project bhi step-by-step bana ke sikha sakta hoon, jaise:
+
+Django Student Management System
+
+jisme:
+
+Login system
+
+Dashboard
+
+CRUD
+
+File upload
+
+Deployment
